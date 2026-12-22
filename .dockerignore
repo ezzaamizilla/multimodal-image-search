@@ -1,0 +1,15 @@
+.venv/
+.git/
+.github/
+artifacts/
+docs/
+tests/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+.env.*
+.streamlit/secrets.toml
+*.log

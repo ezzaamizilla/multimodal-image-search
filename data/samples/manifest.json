@@ -1,0 +1,158 @@
+{
+  "name": "Démo — 12 images, 18 requêtes",
+  "description": "Jeu de démonstration étiqueté pour comparer la recherche CLIP directe, la recherche sur légendes BLIP et la fusion hybride. Les descriptions de référence et les requêtes sont en anglais, langue de pré-entraînement de CLIP et BLIP.",
+  "images": [
+    {
+      "id": "giraffe",
+      "file": "images/giraffe.jpg",
+      "title": "Girafes dans la savane",
+      "reference_captions": [
+        "two giraffes standing in a green savanna",
+        "giraffes with very long necks in the wild"
+      ],
+      "credit": "Charles J. Sharp — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Masai_giraffes_(Giraffa_tippelskirchi)_Arusha.jpg"
+    },
+    {
+      "id": "elephant",
+      "file": "images/elephant.jpg",
+      "title": "Éléphant d'Afrique",
+      "reference_captions": [
+        "a large african elephant walking on dry grass",
+        "an elephant with a long trunk and tusks"
+      ],
+      "credit": "Giles Laurent — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg"
+    },
+    {
+      "id": "cat",
+      "file": "images/cat.jpg",
+      "title": "Chat blanc",
+      "reference_captions": [
+        "a white cat sitting in a tree",
+        "a white cat with blue eyes looking at the camera"
+      ],
+      "credit": "Octavio.hgc — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Khaomanee_cat.jpg"
+    },
+    {
+      "id": "dog",
+      "file": "images/dog.jpg",
+      "title": "Golden retriever",
+      "reference_captions": [
+        "a golden retriever dog standing on grass",
+        "a yellow dog outdoors in a field"
+      ],
+      "credit": "Janneke Vreugdenhil, derivative Anka Friedrich — domaine public",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg"
+    },
+    {
+      "id": "bus",
+      "file": "images/bus.jpg",
+      "title": "Bus londonien à impériale",
+      "reference_captions": [
+        "a red double-decker bus on a street",
+        "a classic red london bus"
+      ],
+      "credit": "Murgatroyd49 — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RM8_AEC_Routemaster.jpg"
+    },
+    {
+      "id": "taxi",
+      "file": "images/taxi.jpg",
+      "title": "Taxis jaunes de New York",
+      "reference_captions": [
+        "many yellow taxis driving on a city street",
+        "yellow new york taxi cabs"
+      ],
+      "credit": "Oleg Yunakov — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:New_York_City_yellow_taxicabs.jpg"
+    },
+    {
+      "id": "pizza",
+      "file": "images/pizza.jpg",
+      "title": "Pizza margherita",
+      "reference_captions": [
+        "a pizza topped with tomato, mozzarella and basil",
+        "a margherita pizza on a plate"
+      ],
+      "credit": "Bex Walton — CC BY 2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+    },
+    {
+      "id": "bicycle",
+      "file": "images/bicycle.jpg",
+      "title": "Vélo de ville noir",
+      "reference_captions": [
+        "a black bicycle parked on a sidewalk",
+        "a city bicycle with a basket"
+      ],
+      "credit": "Down the Hutong — CC BY 2.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg"
+    },
+    {
+      "id": "sailboat",
+      "file": "images/sailboat.jpg",
+      "title": "Voilier sur un lac",
+      "reference_captions": [
+        "a white sailboat sailing on a lake",
+        "a small sailboat with white sails on the water"
+      ],
+      "credit": "Pjotr Mahhonin — CC BY-SA 4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BLR-1_Soling_Sailboat_on_Zaslavl_Water_Reservoir_6_September_2014.jpg"
+    },
+    {
+      "id": "airplane",
+      "file": "images/airplane.jpg",
+      "title": "Boeing 747 en vol",
+      "reference_captions": [
+        "a large airplane flying in the sky",
+        "a passenger jet with clouds in the sky"
+      ],
+      "credit": "Sergey Kustov — CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Qantas_Boeing_747-400_VH-OJU_over_Starbeyevo_Kustov.jpg"
+    },
+    {
+      "id": "sunflower",
+      "file": "images/sunflower.jpg",
+      "title": "Champ de tournesols",
+      "reference_captions": [
+        "a field of yellow sunflowers",
+        "a sunflower field under a cloudy sky"
+      ],
+      "credit": "ted_M8 — CC BY-SA 2.0 (Flickr)",
+      "source_url": "https://www.flickr.com/photos/86408441@N08/9399711558"
+    },
+    {
+      "id": "mountain",
+      "file": "images/mountain.jpg",
+      "title": "Cervin enneigé",
+      "reference_captions": [
+        "a snow covered mountain peak",
+        "a rocky mountain with snow and clouds"
+      ],
+      "credit": "chil / Zacharie Grossen — CC BY-SA 3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg"
+    }
+  ],
+  "queries": [
+    {"query": "an animal with a very long neck", "relevant": ["giraffe"], "category": "attribut"},
+    {"query": "an animal with a trunk and tusks", "relevant": ["elephant"], "category": "attribut"},
+    {"query": "a white cat looking at the camera", "relevant": ["cat"], "category": "couleur"},
+    {"query": "a golden retriever on the grass", "relevant": ["dog"], "category": "race"},
+    {"query": "a red double-decker bus", "relevant": ["bus"], "category": "objet"},
+    {"query": "yellow taxis on a city street", "relevant": ["taxi"], "category": "couleur"},
+    {"query": "a pizza with cheese and basil", "relevant": ["pizza"], "category": "nourriture"},
+    {"query": "a bicycle parked on the street", "relevant": ["bicycle"], "category": "objet"},
+    {"query": "a sailboat on the water", "relevant": ["sailboat"], "category": "objet"},
+    {"query": "an airplane flying in the sky", "relevant": ["airplane"], "category": "objet"},
+    {"query": "a field of yellow flowers", "relevant": ["sunflower"], "category": "paysage"},
+    {"query": "a snow-capped mountain", "relevant": ["mountain"], "category": "paysage"},
+    {"query": "a black city bike with a basket", "relevant": ["bicycle"], "category": "attribut"},
+    {"query": "an italian pizza with melted mozzarella", "relevant": ["pizza"], "category": "nourriture"},
+    {"query": "a passenger jet in flight", "relevant": ["airplane"], "category": "objet"},
+    {"query": "two giraffes in the savanna", "relevant": ["giraffe"], "category": "relation"},
+    {"query": "a tall white sailboat with sails", "relevant": ["sailboat"], "category": "attribut"},
+    {"query": "a red bus in a city", "relevant": ["bus"], "category": "couleur"}
+  ]
+}

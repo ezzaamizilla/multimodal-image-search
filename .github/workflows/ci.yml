@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Qualité et tests (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
+
+      - name: Installer PyTorch CPU
+        run: |
+          python -m pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Installer le projet et les outils de développement
+        run: |
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+          pip install "pytest>=8" "ruff==0.17.8"
+
+      - name: Vérifier la syntaxe de l'application Streamlit
+        run: python -m py_compile app.py
+
+      - name: Vérifier le style avec Ruff
+        run: |
+          ruff check src tests app.py
+          ruff format --check src tests app.py
+
+      - name: Lancer les tests (sans téléchargement de modèles)
+        run: pytest
+
+  docker:
+    name: Image Docker (construction)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: docker build -t multimodal-image-search:ci .

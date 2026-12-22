@@ -1,0 +1,26 @@
+# Environnements et caches Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Données générées localement (index, bibliothèque copiée, benchmark local)
+artifacts/
+
+# Secrets et configurations locales
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Systèmes d'exploitation / éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
