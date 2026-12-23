@@ -6,7 +6,6 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from tests.conftest import FakeCaptioner, FakeEncoder, image_bytes, make_image
 
 from clipsearch.index import (
     ImageIndex,
@@ -15,6 +14,7 @@ from clipsearch.index import (
     iter_image_files,
     safe_filename,
 )
+from tests.conftest import FakeCaptioner, FakeEncoder, image_bytes, make_image
 
 
 def _index_ids(index: ImageIndex) -> list[str]:

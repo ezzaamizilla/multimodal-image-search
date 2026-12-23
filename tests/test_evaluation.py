@@ -6,7 +6,6 @@ import math
 from pathlib import Path
 
 import pytest
-from tests.conftest import FakeCaptioner, FakeEncoder, make_image
 
 from clipsearch.dataset import Manifest, import_manifest
 from clipsearch.evaluation import (
@@ -25,6 +24,7 @@ from clipsearch.evaluation import (
     tokenize,
 )
 from clipsearch.index import ImageIndex
+from tests.conftest import FakeCaptioner, FakeEncoder, make_image
 
 
 def test_tokenize_removes_stopwords_and_short_tokens() -> None:
